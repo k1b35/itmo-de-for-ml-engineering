@@ -39,3 +39,5 @@ uv run mlflow ui --backend-store-uri ./mlruns
 - [ДЗ 1. Воспроизводимое обучение](reports/hw-1.md)
 
 - [ДЗ 2. Восстановление данных](reports/hw-2.md)
+
+- [ДЗ 3. Сравнение глубины дерева](reports/hw-3.md)
