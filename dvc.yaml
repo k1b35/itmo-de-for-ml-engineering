@@ -1,0 +1,9 @@
+stages:
+  get_data:
+    cmd: python -m src.get_data
+    deps: [src/get_data.py]
+    outs: [data/raw/iris.csv]
+  prepare:
+    cmd: python -m src.prepare v1
+    deps: [src/prepare.py, data/raw/iris.csv]
+    outs: [data/prepared/iris.csv]

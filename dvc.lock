@@ -1,0 +1,30 @@
+schema: '2.0'
+stages:
+  get_data:
+    cmd: python -m src.get_data
+    deps:
+    - path: src/get_data.py
+      hash: md5
+      md5: 3830125428a87e22dffb61c29aa7d262
+      size: 804
+    outs:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 2d25ad87214fbfc81aca5cddd3115c52
+      size: 4550
+  prepare:
+    cmd: python -m src.prepare v1
+    deps:
+    - path: data/raw/iris.csv
+      hash: md5
+      md5: 2d25ad87214fbfc81aca5cddd3115c52
+      size: 4550
+    - path: src/prepare.py
+      hash: md5
+      md5: d5958eb7ed75e56cc0394a520cc727e9
+      size: 366
+    outs:
+    - path: data/prepared/iris.csv
+      hash: md5
+      md5: 0a8dc32395fa3bd22d52c8bafb86ae44
+      size: 3500
