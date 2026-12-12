@@ -7,3 +7,14 @@ stages:
     cmd: python -m src.prepare v2
     deps: [src/prepare.py, data/raw/iris.csv]
     outs: [data/prepared/iris.csv]
+  train:
+    cmd: python -m src.train --pipeline
+    deps: [src/train.py, data/prepared/iris.csv]
+    params: [max_depth]
+    outs: [artifacts/model.pkl]
+  evaluate:
+    cmd: python -m src.evaluate
+    deps: [src/train.py, src/evaluate.py, data/prepared/iris.csv, artifacts/model.pkl]
+    metrics:
+      - artifacts/metrics.json:
+          cache: true

@@ -13,3 +13,19 @@ uv run python -m src.train
 ```
 
 Дерево решений обучается на 112 примерах. На оставшихся 38 измеряем accuracy и macro F1. Модель и метрики сохраняются в artifacts/model.pkl и artifacts/metrics.json.
+
+## Полный запуск
+
+Из корня после uv sync --locked выполните
+
+```sh
+uv run dvc repro
+uv run dvc dag
+uv run dvc status
+uv run python -m src.experiments
+uv run mlflow ui --backend-store-uri ./mlruns
+```
+
+В Windows для путей с кириллицей задайте в PowerShell $env:PYTHONUTF8="1". Интерфейс MLflow доступен на http://127.0.0.1:5000. Для проверки пересчёта поменяйте max_depth в params.yaml с 2 на 3 и повторите uv run dvc repro. Верните 2 и повторите запуск.
+
+Хранилище localstore находится рядом с проектом в iris-dvc-store. На машине без этого хранилища используйте uv run dvc repro для загрузки из UCI. Для восстановления исторических данных из заполненного хранилища в отдельном клоне выполните git switch --detach data-v1 и uv run dvc pull, затем повторите для data-v2.

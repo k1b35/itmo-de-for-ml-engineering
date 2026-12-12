@@ -28,3 +28,46 @@ stages:
       hash: md5
       md5: 7f213ef56927a6565eda24c734cecf1b
       size: 4700
+  train:
+    cmd: python -m src.train --pipeline
+    deps:
+    - path: data/prepared/iris.csv
+      hash: md5
+      md5: 7f213ef56927a6565eda24c734cecf1b
+      size: 4700
+    - path: src/train.py
+      hash: md5
+      md5: 2423b340f16a934d2c56ab5967bfb759
+      size: 1246
+    params:
+      params.yaml:
+        max_depth: 2
+    outs:
+    - path: artifacts/model.pkl
+      hash: md5
+      md5: 151aeb22eab7bf69814ffff524eb5a22
+      size: 2223
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: artifacts/model.pkl
+      hash: md5
+      md5: 151aeb22eab7bf69814ffff524eb5a22
+      size: 2223
+    - path: data/prepared/iris.csv
+      hash: md5
+      md5: 7f213ef56927a6565eda24c734cecf1b
+      size: 4700
+    - path: src/evaluate.py
+      hash: md5
+      md5: 9d0a9f1f999feda5a7621a1870d859ff
+      size: 314
+    - path: src/train.py
+      hash: md5
+      md5: 2423b340f16a934d2c56ab5967bfb759
+      size: 1246
+    outs:
+    - path: artifacts/metrics.json
+      hash: md5
+      md5: d701eb46a78f006b2c2afd80fcfd7dac
+      size: 73
