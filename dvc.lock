@@ -13,7 +13,7 @@ stages:
       md5: 2d25ad87214fbfc81aca5cddd3115c52
       size: 4550
   prepare:
-    cmd: python -m src.prepare v1
+    cmd: python -m src.prepare v2
     deps:
     - path: data/raw/iris.csv
       hash: md5
@@ -26,5 +26,5 @@ stages:
     outs:
     - path: data/prepared/iris.csv
       hash: md5
-      md5: 0a8dc32395fa3bd22d52c8bafb86ae44
-      size: 3500
+      md5: 7f213ef56927a6565eda24c734cecf1b
+      size: 4700
