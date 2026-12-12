@@ -1,0 +1,9 @@
+.bootstrap/
+.venv/
+__pycache__/
+.ruff_cache/
+artifacts/
+data/raw/
+data/prepared/
+mlruns/
+*.db
