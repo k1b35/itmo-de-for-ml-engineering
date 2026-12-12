@@ -41,3 +41,5 @@ uv run mlflow ui --backend-store-uri ./mlruns
 - [ДЗ 2. Восстановление данных](reports/hw-2.md)
 
 - [ДЗ 3. Сравнение глубины дерева](reports/hw-3.md)
+
+- [ДЗ 4. Проверка DVC Pipeline](reports/hw-4.md)
